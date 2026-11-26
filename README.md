@@ -1,13 +1,12 @@
 # errorcopy
 
-errorcopy is a command-line tool that displays text from standard input
-and copies it to the Windows clipboard.
+このコマンドはターミナルに生成されるエラーをクリップボードにコピーし、chatGPT等に楽に貼り付けられるようにする。
 
 ## Features
 
-- Reads text from standard input
-- Displays the received text
-- Copies the text to the Windows clipboard
+- 標準入力からテキストを読み込む。
+- 受け取ったテキストを表示。
+- テキストをクリップボードにコピー。
 
 ## Requirements
 
@@ -27,7 +26,7 @@ gcc -Wall -Wextra -o errorcopy src/errorcopy.c
 echo "Hello errorcopy" | ./errorcopy
 ```
 
-You can also copy compiler error messages:
+コンパイラのエラーメッセージもコピー可。
 
 ```bash
 gcc main.c -o main 2>&1 | ./errorcopy
@@ -35,4 +34,5 @@ gcc main.c -o main 2>&1 | ./errorcopy
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the BSD 3-Clause License.
+See the LICENSE file for details.
