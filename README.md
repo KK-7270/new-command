@@ -22,8 +22,8 @@ errcpは、ターミナルに出力されるエラー内容をWindowsのクリ�
 リポジトリを取得します。
 
 ```bash
-$ git clone https://github.com/ユーザー名/errorcopy.git
-$ cd errorcopy
+$ git clone https://github.com/KK-7270/new-command.git
+$ cd new-command
 ```
 
 ## Build
