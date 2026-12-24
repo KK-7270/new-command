@@ -1,8 +1,10 @@
 
 /*
- * Copyright (c) 2026, Kota Kawabe
+ * SPDX-FileCopyrightText: 2026 Kota Kawabe
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
+#define _POSIX_C_SOURCE 200809L
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,6 +12,12 @@
 int main(void)
 {
     char buffer[1024];
+
+    // 最初の入力を確認
+    if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
+        fprintf(stderr, "Error: no input provided\n");
+        return 1;
+    }
 
     // Windowsのクリップボードへ接続
     FILE *clip = popen("clip.exe", "w");
@@ -19,14 +27,26 @@ int main(void)
         return 1;
     }
 
-    // 標準入力から読み込む
-    while (fgets(buffer, sizeof(buffer), stdin) != NULL) {
-        // 画面に表示
-        printf("%s", buffer);
+    // GPT向けの説明文
+    const char *prompt =
+        "以下のエラーについて、原因と解決方法を説明してください。\n\n"
+        "--- エラー内容 ---\n";
 
-        // クリップボードに書き込む
+    printf("%s", prompt);
+    fputs(prompt, clip);
+
+    // 標準入力から読み込む
+    do {
+        printf("%s", buffer);
         fputs(buffer, clip);
-    }
+    } while (fgets(buffer, sizeof(buffer), stdin) != NULL);
+
+    // エラー内容の終了部分
+    const char *end =
+        "\n--- エラー内容ここまで ---\n";
+
+    printf("%s", end);
+    fputs(end, clip);
 
     // クリップボードを閉じる
     int result = pclose(clip);
@@ -38,3 +58,4 @@ int main(void)
 
     return 0;
 }
+
