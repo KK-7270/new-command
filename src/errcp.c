@@ -8,10 +8,31 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-int main(void)
+int main(int argc, char *argv[])
 {
     char buffer[1024];
+
+    // ヘルプ表示
+    if (argc == 2 && strcmp(argv[1], "--help") == 0) {
+        printf("errcp - Copy error messages to clipboard\n\n");
+        printf("Usage:\n");
+        printf("  command | ./errcp\n");
+        printf("  ./errcp --help\n\n");
+        printf("Description:\n");
+        printf("  Reads text from standard input, displays it,\n");
+        printf("  and copies it to the Windows clipboard.\n");
+        printf("  The text is formatted for generative AI.\n");
+        return 0;
+    }
+
+    // 不明なオプションを拒否
+    if (argc > 1) {
+        fprintf(stderr, "Error: unknown option\n");
+        fprintf(stderr, "Use --help for usage information.\n");
+        return 1;
+    }
 
     // 最初の入力を確認
     if (fgets(buffer, sizeof(buffer), stdin) == NULL) {

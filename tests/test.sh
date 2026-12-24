@@ -33,3 +33,18 @@ else
     echo "Test 3 passed"
 fi
 
+# --help の確認
+if ./errcp --help >/dev/null 2>&1; then
+    echo "Test 4 passed"
+else
+    echo "Test 4 failed"
+    exit 1
+fi
+
+# 不明なオプションの確認
+if ./errcp --abc >/dev/null 2>&1; then
+    echo "Test 5 failed"
+    exit 1
+else
+    echo "Test 5 passed"
+fi
