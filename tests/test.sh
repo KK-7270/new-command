@@ -5,10 +5,13 @@
 
 set -e
 
-# 正常系1：入力した文字列が含まれるか
+# 正常系1：GPT向けの整形と入力内容を確認
 result=$(printf "test message\n" | ./errcp)
 
-if [[ "$result" == *"test message"* ]]; then
+if [[ "$result" == *"以下のエラーについて、原因と解決方法を説明してください。"* ]] &&
+   [[ "$result" == *"--- エラー内容 ---"* ]] &&
+   [[ "$result" == *"test message"* ]] &&
+   [[ "$result" == *"--- エラー内容ここまで ---"* ]]; then
     echo "Test 1 passed"
 else
     echo "Test 1 failed"
